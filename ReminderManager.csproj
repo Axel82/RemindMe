@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UseWPF>true</UseWPF>
+        <UseWindowsForms>true</UseWindowsForms>
+        <ApplicationIcon>RemindMe_2.ico</ApplicationIcon>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <None Remove="RemindMe_2.ico" />
+    </ItemGroup>
+
+    <!-- Le projet de tests est imbriqué dans ce dossier. On exclut son contenu du globbing
+         implicite (**/*.cs, etc.) pour éviter de compiler ses fichiers générés (obj\...AssemblyInfo.cs),
+         ce qui provoquait des attributs d'assembly dupliqués (CS0579). -->
+    <ItemGroup>
+        <Compile Remove="ReminderManager.Tests\**" />
+        <EmbeddedResource Remove="ReminderManager.Tests\**" />
+        <None Remove="ReminderManager.Tests\**" />
+        <Page Remove="ReminderManager.Tests\**" />
+        <Resource Remove="ReminderManager.Tests\**" />
+        <Content Remove="ReminderManager.Tests\**" />
+    </ItemGroup>
+
+    <!-- UseWindowsForms importe System.Windows.Forms/System.Drawing en implicit usings,
+         ce qui rend MessageBox ambigu avec WPF. On les retire ; les rares types WinForms
+         (NotifyIcon, etc.) sont pleinement qualifiés dans App.xaml.cs. -->
+    <ItemGroup>
+        <Using Remove="System.Windows.Forms" />
+        <Using Remove="System.Drawing" />
+    </ItemGroup>
+    <ItemGroup>
+      <Content Include="RemindMe_2.ico" />
+    </ItemGroup>
+    <ItemGroup>
+      <Resource Include="RemindMe_2.ico" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- reminders.json est copié dans le dossier de sortie pour que l'exe le trouve
+             directement à côté de lui (AppContext.BaseDirectory). -->
+        <None Update="reminders.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+</Project>

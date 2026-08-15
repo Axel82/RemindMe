@@ -1,0 +1,29 @@
+[
+  {
+    "id": "b3c1e6a2-4f1d-4a10-9c2f-1a2b3c4d5e6f",
+    "name": "Renouvellement contrat",
+    "reminderDate": "2026-08-15",
+    "daysBefore": 3,
+    "triggerTime": "09:00",
+    "isActive": true,
+    "lastNotified": null
+  },
+  {
+    "id": "a1d2c3b4-5566-4778-9900-aabbccddeeff",
+    "name": "Assurance habitation",
+    "reminderDate": "2026-09-01",
+    "daysBefore": 5,
+    "triggerTime": "14:30",
+    "isActive": true,
+    "lastNotified": null
+  },
+  {
+    "id": "f0e1d2c3-b4a5-4697-8889-99aabbccddee",
+    "name": "Anniversaire Marie",
+    "reminderDate": "2026-07-20",
+    "daysBefore": 1,
+    "triggerTime": "10:00",
+    "isActive": false,
+    "lastNotified": null
+  }
+]
